@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# JSON data output from the scraper (generated at runtime)
+data/jobs_raw.json
+search_results.json
+
+# Misc
+.DS_Store
+Thumbs.db
