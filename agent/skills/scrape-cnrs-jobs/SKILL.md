@@ -1,9 +1,9 @@
+---
 name: "scrape-cnrs-jobs"
 description: "Scrape CNRS employment portal (emploi.cnrs.fr) for job listings, then search within saved results for keywords such as 'doctorat', 'postdoc', 'ingénieur', etc. Supports filtering by contract type, location, and other job attributes."
 version: 2
 created: "2026-01-02"
 updated: "2026-01-02"
-
 ---
 
 ## When to Use
@@ -36,7 +36,15 @@ This will:
 python scripts/scrape_cnrs.py --page 2
 ```
 
-This scrapes only page 2 and saves its results to `data/jobs_raw.json`. Without `--page`, the script scrapes all pages sequentially.
+This scrapes only page 2 (the third page) and saves its results to `data/jobs_raw.json`. Without `--page`, the script scrapes all pages sequentially.
+
+**To fetch only the most recent job postings**, scrape page 0 (the first page):
+
+```bash
+python scripts/scrape_cnrs.py --page 0
+```
+
+Page 0 contains the 20 most recently published jobs.
 
 ### 2. Search saved results for keywords
 
