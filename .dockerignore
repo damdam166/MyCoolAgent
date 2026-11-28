@@ -21,3 +21,6 @@ pi.Dockerfile
 *telegram.json
 *telegram.json.example
 **/tmp
+
+# Temporary
+**extensions/browser
