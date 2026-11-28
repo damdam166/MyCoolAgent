@@ -49,7 +49,8 @@ ENV PI_CODING_AGENT_DIR=/home/node/.pi/agent
 ENV PI_TELEMETRY=0
 
 WORKDIR /workspace
-ENTRYPOINT ["tmux", "new", "-A", "-s", "pi", "'pi'"]
+ENTRYPOINT ["tmux", "new", "-A", "-s", "pi"]
+CMD ["pi"]
 
 # podman build -t pi-agent:local -f pi.Dockerfile .
 
