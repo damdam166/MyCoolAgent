@@ -37,8 +37,14 @@ FORM_FIELDS = [
 
 
 def fetch_page(page_num: int) -> str:
-    """POST to Recherche.aspx with Page=<page_num>."""
-    body = urlencode({"Page": str(page_num)}).encode("utf-8")
+    """POST to Recherche.aspx with Page=<page_num> plus all FORM_FIELDS."""
+    form_data: dict[str, str] = {}
+    for field in FORM_FIELDS:
+        key, _, value = field.partition("=")
+        form_data[key] = value
+    form_data["Page"] = str(page_num)
+
+    body = urlencode(form_data).encode("utf-8")
 
     headers = {
         "User-Agent": UA,
