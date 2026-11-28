@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "defaultProvider": "openrouter",
   "defaultModel": "openrouter/free",
   "hideThinkingBlock": false,
@@ -17,7 +17,8 @@
     "npm:pi-web-access",
     "npm:pi-naming",
     "npm:@maxiaochao/pi-scheduler",
-    "git:github.com/amosblomqvist/pi-interactive-subagents"
+    "git:github.com/amosblomqvist/pi-interactive-subagents",
+    "npm:@tmustier/pi-skill-creator"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.0",
