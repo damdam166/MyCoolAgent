@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "speechModel": "google/gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "transcriptionModel": "moondream/parakeet-ultra",
+  "tools": true,
+  "bridge": "auto",
+  "languages": {},
+  "hotkeys": {
+    "speak": "alt+a",
+    "dictate": "alt+z"
+  },
+  "osdStyle": "braille",
+  "readAloud": {
+    "length": "minimum",
+    "truncate": 0,
+    "summarizer": "openrouter/openrouter/free"
+  }
+}
