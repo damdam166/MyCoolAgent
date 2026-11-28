@@ -6,7 +6,6 @@
   "packages": [
     "npm:@0xkahi/pi-vim-keys",
     "npm:openwiki",
-    "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@llblab/pi-telegram",
     "npm:pi-hermes-memory",
     "npm:awesome-pi-themes",

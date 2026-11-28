@@ -4,7 +4,6 @@
   "dependencies": {
     "@0xkahi/pi-vim-keys": "^1.2.2",
     "@earendil-works/pi-voice": "^0.2.0",
-    "@juicesharp/rpiv-ask-user-question": "^2.16.0",
     "@juicesharp/rpiv-todo": "^2.16.0",
     "@llblab/pi-telegram": "^0.60.1",
     "@maxiaochao/pi-scheduler": "^0.2.0",
