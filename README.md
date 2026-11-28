@@ -2,7 +2,7 @@
 
 This is my `~/.pi` folder.
 It is the very first agent I ever created, using pi.dev.
-It is accessible from *Telegram*, and supports some cool things.
+It is accessible from _Telegram_, and supports some cool things.
 
 Inspired from
 [**_Amosblomqvist_**](https://github.com/amosblomqvist/pi-config/tree/main) and
