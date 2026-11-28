@@ -87,9 +87,7 @@ To be continued...
 - **web-fetch**: Web page fetch via readability, linkedom, turndown, unpdf.
   Dependencies: `@mozilla/readability`, `linkedom`, `turndown`, `unpdf`.
 
-- **@juicesharp/rpiv-ask-user-question**: Pi extension. A structured
-  questionnaire the model can put to you when it would otherwise guess,
-  with typed options instead of free-form replies.
+- **pi-skill-creator**: A skill to write other skills.
 
 - **@llblab/pi-telegram**: Telegram runtime adapter for Pi.
 

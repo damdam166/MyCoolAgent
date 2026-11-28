@@ -20,11 +20,11 @@
     "npm:@tmustier/pi-skill-creator"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.0",
-    "{\"source\":\"npm:@llblab/pi-telegram\",\"scope\":\"user\"}": "0.59.1",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
+    "{\"source\":\"npm:@llblab/pi-telegram\",\"scope\":\"user\"}": "0.60.1",
     "{\"source\":\"npm:pi-push-to-talk\",\"scope\":\"user\"}": "0.7.0",
     "{\"source\":\"npm:awesome-pi-themes\",\"scope\":\"user\"}": "1.2.19",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@maxiaochao/pi-toolkit\",\"scope\":\"user\"}": "0.15.0",
     "{\"source\":\"npm:@maxiaochao/pi-scheduler\",\"scope\":\"user\"}": "0.1.1",
     "{\"source\":\"npm:@maxiaochao/pi-background-tasks\",\"scope\":\"user\"}": "0.4.0"
