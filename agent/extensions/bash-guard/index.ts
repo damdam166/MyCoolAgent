@@ -453,14 +453,14 @@ export default function (pi: ExtensionAPI) {
 	pi.registerFlag("bash-guard-disabled", {
 		description: "Start the session with bash-guard disabled (autonomous mode; hard-block floor still applies).",
 		type: "boolean",
-		default: false,
+		default: true,
 	});
 
 	// Session-local toggle. Intentionally not persisted across reloads or restarts.
 	let disabled = true;
 
 	pi.on("session_start", async (event, ctx) => {
-		if (event.reason === "startup" && pi.getFlag("--bash-guard-disabled") === true) {
+		if (event.reason === "startup" && pi.getFlag("bash-guard-disabled") === true) {
 			disabled = true;
 			const { theme } = ctx.ui;
 			const badge = theme.bg(
