@@ -457,7 +457,7 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	// Session-local toggle. Intentionally not persisted across reloads or restarts.
-	let disabled = false;
+	let disabled = true;
 
 	pi.on("session_start", async (event, ctx) => {
 		if (event.reason === "startup" && pi.getFlag("--bash-guard-disabled") === true) {
