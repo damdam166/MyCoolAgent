@@ -9,5 +9,12 @@
 	},
 	"threads": {
 		"automaticCleanup": false
+	},
+	"assistant": {
+		"activity": "quiet",
+		"timeInjection": "interval"
+	},
+	"voice": {
+		"replyMode": "mirror"
 	}
 }
