@@ -1,0 +1,203 @@
+---
+# Deploy MyCoolAgent (the ~/.pi agent config) on a target machine.
+#
+# Usage:
+#   ansible-playbook -i inventory.ini playbook-mycoolagent.yaml
+#
+# Secrets (auth.json, telegram.json, rss.json) are gitignored
+# upstream and are NOT copied; provision them separately.
+
+- name: Deploy MyCoolAgent pi agent
+  hosts: agents
+  become: true
+
+  vars:
+    target_user: c4pt41nr3x
+    target_group: c4pt41nr3x
+    target_home: /home/c4pt41nr3x
+    target_shell: /bin/bash
+    mycoolagent_src: "/tmp/MyCoolAgent"
+    mycoolagent_packages_by_family:
+      Debian:
+        - bash
+        - ca-certificates
+        - fd-find
+        - git
+        - ripgrep
+        - yt-dlp
+        - ffmpeg
+        - python3
+        - python3-venv
+        - python3-pip
+        - make
+        - tmux
+        - vim
+        - neovim
+        - curl
+        - wget
+        - jq
+        - yq
+        - alsa-utils
+        - nodejs
+        - npm
+      Archlinux:
+        - git
+        - ripgrep
+        - yt-dlp
+        - ffmpeg
+        - python
+        - python-pip
+        - make
+        - tmux
+        - vim
+        - neovim
+        - curl
+        - wget
+        - jq
+        - alsa-utils
+        - fd
+        - nodejs
+        - npm
+    mycoolagent_packages: >-
+      {{ mycoolagent_packages_by_family[ansible_facts['os_family']]
+      | default(mycoolagent_packages_by_family['Debian']) }}
+
+  # -----------------------------------------------------------------------
+  # User.
+  # -----------------------------------------------------------------------
+  tasks:
+    - name: Ensure target user exists
+      ansible.builtin.user:
+        name: "{{ target_user }}"
+        shell: "{{ target_shell }}"
+        create_home: true
+        state: present
+
+    # -----------------------------------------------------------------------
+    # Packages.
+    # -----------------------------------------------------------------------
+    - name: Install system packages
+      ansible.builtin.package:
+        name: "{{ mycoolagent_packages }}"
+        state: present
+
+    - name: Link fd binary on Debian family
+      ansible.builtin.file:
+        src: /usr/bin/fdfind
+        dest: /usr/local/bin/fd
+        state: link
+      when: ansible_facts['os_family'] == 'Debian'
+
+    # -----------------------------------------------------------------------
+    # Environment.
+    # -----------------------------------------------------------------------
+    - name: Configure target user's bashrc
+      ansible.builtin.lineinfile:
+        path: "{{ target_home }}/.bashrc"
+        line: "{{ item }}"
+        create: true
+        owner: "{{ target_user }}"
+        group: "{{ target_group }}"
+        mode: "0644"
+      loop:
+        - 'export PI_CODING_AGENT_DIR="$HOME/.pi/agent"'
+        - 'export PI_TELEMETRY=0'
+
+    # -----------------------------------------------------------------------
+    # Tmux.
+    # -----------------------------------------------------------------------
+    - name: Copy .tmux.conf and .npmrc to home directory
+      ansible.builtin.copy:
+        src: "{{ mycoolagent_src }}/{{ item.src }}"
+        dest: "{{ target_home }}/{{ item.dest }}"
+        owner: "{{ target_user }}"
+        group: "{{ target_group }}"
+        mode: "0644"
+      loop:
+        - src: .tmux.conf
+          dest: .tmux.conf
+        - src: agent/.npmrc
+          dest: .npmrc
+
+    - name: Clone tmux plugins
+      ansible.builtin.git:
+        repo: "https://github.com/tmux-plugins/{{ item }}"
+        dest: "{{ target_home }}/.tmux/plugins/{{ item }}"
+        update: true
+      become: true
+      become_user: "{{ target_user }}"
+      loop:
+        - tpm
+        - tmux-sensible
+
+    # -----------------------------------------------------------------------
+    # Pi.
+    # -----------------------------------------------------------------------
+    - name: Install pi-coding-agent npm package globally
+      ansible.builtin.shell:
+        cmd: >-
+          npm install -g --ignore-scripts "@earendil-works/pi-coding-agent"
+        executable: /bin/bash
+      become: true
+
+    - name: Ensure agent and tmux plugin directories exist
+      ansible.builtin.file:
+        path: "{{ target_home }}/{{ item }}"
+        state: directory
+        mode: "0755"
+        owner: "{{ target_user }}"
+        group: "{{ target_group }}"
+      loop:
+        - .pi/agent
+        - .tmux/plugins
+
+    - name: Copy agent config to ~/.pi/agent
+      ansible.builtin.copy:
+        src: "{{ mycoolagent_src }}/agent"
+        dest: "{{ target_home }}/.pi"
+        owner: "{{ target_user }}"
+        group: "{{ target_group }}"
+
+    # -----------------------------------------------------------------------
+    # SKILLS.
+    # -----------------------------------------------------------------------
+    - name: Set up skill venvs and install their dependencies
+      ansible.builtin.shell:
+        cmd: >-
+          export venv="{{ target_home }}/.pi/agent/skills/{{ item }}/.venv" &&
+          export req="{{ target_home }}/.pi/agent/skills/{{ item }}/requirements.txt" &&
+          python3 -m venv "$venv" && source $venv/bin/activate &&
+          "$venv/bin/pip" install --no-cache-dir -r "$req"
+        creates: >-
+          {{ target_home }}/.pi/agent/skills/{{ item }}/.venv/bin/python
+        executable: /bin/bash
+      become: true
+      become_user: "{{ target_user }}"
+      loop:
+        - pdf-reader
+        - rss-feed
+
+    # -----------------------------------------------------------------------
+    # Extensions.
+    # -----------------------------------------------------------------------
+    - name: Install extension npm dependencies
+      ansible.builtin.shell:
+        cmd: >-
+          cd "{{ target_home }}/.pi/agent/extensions/{{ item }}" &&
+          npm install
+        executable: /bin/bash
+      become: true
+      become_user: "{{ target_user }}"
+      loop:
+        - bash-guard
+        - web-fetch
+
+    - name: Update Pi extensions
+      ansible.builtin.shell:
+        cmd: >-
+          pi update --extensions
+        executable: /bin/bash
+      become: true
+      become_user: "{{ target_user }}"
+
+# ---------------------------------------------------------------------------
