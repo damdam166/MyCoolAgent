@@ -200,4 +200,30 @@
       become: true
       become_user: "{{ target_user }}"
 
+    # -----------------------------------------------------------------------
+    # Launch at boot.
+    # -----------------------------------------------------------------------
+    - name: Ensure the systemd user directory exists
+      ansible.builtin.file:
+        path: "{{ target_home }}/.config/systemd/user"
+        state: directory
+        owner: "{{ target_user }}"
+        group: "{{ target_group }}"
+        mode: '0755'
+
+    - name: Launch at boot (systemd)
+      ansible.builtin.template:
+        src: templates/tmux-pi.service.j2
+        dest: "{{ target_home }}/.config/systemd/user/tmux-pi.service"
+        owner: "{{ target_user }}"
+        group: "{{ target_user }}"
+        mode: '0644'
+
+    - name: Register the user service
+      ansible.builtin.shell:
+        cmd: |
+          systemctl --user daemon-reload
+          systemctl --user enable tmux-pi.service
+          loginctl enable-linger {{ target_user }}
+
 # ---------------------------------------------------------------------------

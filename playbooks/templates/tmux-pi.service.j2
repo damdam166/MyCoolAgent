@@ -1,0 +1,23 @@
+# ~/.config/systemd/user/tmux-pi.service
+[Unit]
+Description=Launch the agent at boot
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/tmux new -d pi
+ExecStop=/usr/bin/tmux kill-server
+
+[Install]
+WantedBy=default.target
+```
+
+Then do something like this:
+
+```bash
+systemctl daemon-reload
+systemctl --user enable tmux-pi.service
+systemctl --user status tmux-pi.service
+
+# Start the user service manager at boot,
+# and even keep it when the user logs out.
+loginctl enable-linger $USER

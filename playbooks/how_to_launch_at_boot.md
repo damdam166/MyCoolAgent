@@ -29,7 +29,7 @@ WantedBy=default.target
 Then do something like this:
 
 ```bash
-systemctl daemon-reload
+systemctl --user daemon-reload
 systemctl --user enable tmux-pi.service
 systemctl --user status tmux-pi.service
 
